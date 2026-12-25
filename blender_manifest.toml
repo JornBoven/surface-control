@@ -1,0 +1,53 @@
+schema_version = "1.0.0"
+
+id = "surface_control"
+version = "0.1.0"
+name = "Surface Control"
+tagline = "Bone-driven surface controllers for meshes"
+maintainer = "Jorn Boven"
+type = "add-on"
+tags = ["Animation", "Rigging"]
+blender_version_min = "5.1.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Jorn Boven"]
+
+[build]
+# Every packaged file is listed so tests, backups, caches and development
+# files never enter the extension archive. The build adds this manifest.
+paths = [
+    "__init__.py",
+    "LICENSE",
+    "README.md",
+    "controller_types.py",
+    "modifiers.py",
+    "properties.py",
+    "registration.py",
+    "surface.py",
+    "controllers/__init__.py",
+    "controllers/actions.py",
+    "controllers/armature.py",
+    "controllers/missing_data.py",
+    "controllers/naming.py",
+    "nodes/__init__.py",
+    "nodes/assets.py",
+    "nodes/controller_nodes.py",
+    "nodes/node_editing.py",
+    "nodes/organize.py",
+    "operators/__init__.py",
+    "operators/modal.py",
+    "operators/operators.py",
+    "placement/__init__.py",
+    "placement/picking.py",
+    "placement/placement_data.py",
+    "placement/preview.py",
+    "placement/session.py",
+    "ui/__init__.py",
+    "ui/icons.py",
+    "ui/interface.py",
+    "weight/__init__.py",
+    "weight/geodesic.py",
+    "weight/vertex_groups.py",
+    "assets/icons/CONTROLLER.png",
+    "assets/icons/LIST_CONTROLLER.png",
+    "assets/node_groups/node_groups.blend",
+]
