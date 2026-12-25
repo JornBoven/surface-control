@@ -175,7 +175,7 @@ def repair_weights(context, obj, item):
             placement = Placement(item.type, operation='RADIUS', hits=[hit], radius=item.radius, twist=item.twist)
             placement.validate()
             weights = calculate_weights(
-                obj, placement, surface, weight_mode=context.scene.SRF_Free_Properties.weight_mode)
+                obj, placement, surface, weight_mode=context.scene.SRF_Properties.weight_mode)
             write_weights(item, weights)
             node = find_controller_node(obj, item)
             if node and node.bl_idname == 'GeometryNodeGroup' and node.node_tree:

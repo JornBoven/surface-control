@@ -147,7 +147,7 @@ def ensure_modifier(obj):
     if obj is None or obj.type != 'MESH' or not obj.is_editable:
         raise ValueError("Surface Control requires an editable mesh object")
 
-    settings = obj.SRF_Free_Properties
+    settings = obj.SRF_Properties
     modifier = obj.modifiers.get(CONTROLLERS_NAME)
 
     # Never take over a different modifier just because its name matches.

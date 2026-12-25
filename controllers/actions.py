@@ -27,8 +27,8 @@ from .naming import unique_item_name
 
 def active_item(obj):
     """Return the controller selected in the object's UI list, or None."""
-    if obj is not None and obj.type == 'MESH' and 0 <= obj.SRF_Free_active_index < len(obj.SRF_Free_items):
-        return obj.SRF_Free_items[obj.SRF_Free_active_index]
+    if obj is not None and obj.type == 'MESH' and 0 <= obj.SRF_active_index < len(obj.SRF_items):
+        return obj.SRF_items[obj.SRF_active_index]
     return None
 
 
@@ -62,14 +62,14 @@ def add_item(obj, controller_type):
 
     type_names = {identifier: label for identifier, label, description in CONTROLLER_TYPES}
 
-    name = unique_item_name(type_names[controller_type], obj.SRF_Free_items)
-    item = obj.SRF_Free_items.add()
+    name = unique_item_name(type_names[controller_type], obj.SRF_items)
+    item = obj.SRF_items.add()
     # Direct ID-property assignment bypasses the rename callback while the new
     # record has no resources yet. Later edits through item.name use that callback.
     item['name'] = name
     item['_srf_previous_name'] = name
     item.type = controller_type
-    obj.SRF_Free_active_index = len(obj.SRF_Free_items) - 1
+    obj.SRF_active_index = len(obj.SRF_items) - 1
     return item
 
 
@@ -129,10 +129,10 @@ def save_controller(context, obj, placement, item=None):
     confirmed = prepare_placement(context, obj, placement, item, surface=surface)
     if generates_weights:
         weights = calculate_weights(
-            obj, confirmed, surface, weight_mode=context.scene.SRF_Free_Properties.weight_mode)
+            obj, confirmed, surface, weight_mode=context.scene.SRF_Properties.weight_mode)
 
-    previous_active = obj.SRF_Free_active_index
-    previous_count = len(obj.SRF_Free_items)
+    previous_active = obj.SRF_active_index
+    previous_count = len(obj.SRF_items)
     previous_values = {}
     if placement.operation != 'ADD':
         property_names = ['position_count', 'radius', 'twist', 'vertexgroup']
@@ -164,15 +164,15 @@ def save_controller(context, obj, placement, item=None):
                 changes.enter_context(update_control(context, obj, result, placement.operation))
     except Exception:
         if placement.operation == 'ADD':
-            while len(obj.SRF_Free_items) > previous_count:
-                obj.SRF_Free_items.remove(len(obj.SRF_Free_items) - 1)
+            while len(obj.SRF_items) > previous_count:
+                obj.SRF_items.remove(len(obj.SRF_items) - 1)
         else:
             for name, value in previous_values.items():
                 setattr(item, name, value)
         # Keep the active group restored by resource recovery when the list
         # callback selects its associated resources.
         active_group = obj.vertex_groups.active_index
-        obj.SRF_Free_active_index = previous_active
+        obj.SRF_active_index = previous_active
         obj.vertex_groups.active_index = active_group
         obj.update_tag()
         raise
@@ -194,7 +194,7 @@ def remove_controller(context):
     if (obj is None or obj.type != 'MESH' or obj.mode != 'OBJECT'
             or not obj.is_editable or not obj.data.is_editable):
         raise ValueError('Select an editable mesh in Object Mode')
-    index = obj.SRF_Free_active_index
+    index = obj.SRF_active_index
     item = active_item(obj)
     if item is None:
         raise ValueError('Select a controller to remove')
@@ -220,7 +220,7 @@ def remove_controller(context):
                         if bone is not None:
                             edit.remove(bone)
             resource = item.vertexgroup
-            shared = any(other != item and other.vertexgroup == resource for other in obj.SRF_Free_items)
+            shared = any(other != item and other.vertexgroup == resource for other in obj.SRF_items)
             if resource and not shared:
                 group = obj.vertex_groups.get(resource)
                 if group is not None:
@@ -232,8 +232,8 @@ def remove_controller(context):
             obj.data = old_mesh
             bpy.data.meshes.remove(copy)
         raise
-    obj.SRF_Free_items.remove(index)
-    obj.SRF_Free_active_index = max(0, min(index, len(obj.SRF_Free_items) - 1))
+    obj.SRF_items.remove(index)
+    obj.SRF_active_index = max(0, min(index, len(obj.SRF_items) - 1))
     return name
 
 

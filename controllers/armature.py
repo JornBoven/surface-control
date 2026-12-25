@@ -14,7 +14,7 @@ WIDGET_NAME = 'SRF_Control_Widget'
 
 def ensure_armature(scene):
     """Use the assigned scene armature, or create one if unset or deleted."""
-    settings = scene.SRF_Free_Properties
+    settings = scene.SRF_Properties
     if settings.armature is not None and settings.armature.name in scene.objects:
         return settings.armature
     # Blender separates the armature datablock (bones) from the scene object
@@ -95,7 +95,7 @@ def create_control(context, obj, item, node, *, repair=False):
     offset. Creation sizes new bones once. Repair reuses existing bones and
     preserves their pose. Failed work is undone before node setup rolls back.
     """
-    settings = context.scene.SRF_Free_Properties
+    settings = context.scene.SRF_Properties
     previous_armature = settings.armature
     existing_rig = existing_control = existing_surface = None
     if repair:
@@ -245,7 +245,7 @@ def control_rig(obj, item, node=None):
                 for variable in curve.driver.variables:
                     rigs.extend(target.id for target in variable.targets
                                 if isinstance(target.id, bpy.types.Object) and target.id.type == 'ARMATURE')
-    rigs.extend(scene.SRF_Free_Properties.armature for scene in obj.users_scene)
+    rigs.extend(scene.SRF_Properties.armature for scene in obj.users_scene)
     for rig in rigs:
         if rig and rig.type == 'ARMATURE':
             if any(rig.name in scene.objects for scene in obj.users_scene):
@@ -330,7 +330,7 @@ def removable_bones(context, obj, item):
         return None, []
     other_items = []
     for owner in bpy.data.objects:
-        for other in getattr(owner, 'SRF_Free_items', ()):
+        for other in getattr(owner, 'SRF_items', ()):
             if other != item and control_rig(owner, other) == rig:
                 other_items.append(other)
     if control and any(other.bone == control.name for other in other_items):

@@ -10,8 +10,8 @@ from .controllers.naming import rename_item
 #  Controller properties
 # ─────────────────────────────────────────────────────────────────────────────
 
-class SRF_FREE_Item_Property(bpy.types.PropertyGroup):
-    """One controller record in an object's SRF_Free_items collection."""
+class SRF_Item_Property(bpy.types.PropertyGroup):
+    """One controller record in an object's SRF_items collection."""
 
     # Name and type
     name: bpy.props.StringProperty(name="Name", default="", update=rename_item)
@@ -45,7 +45,7 @@ class SRF_FREE_Item_Property(bpy.types.PropertyGroup):
 #  Object properties
 # ─────────────────────────────────────────────────────────────────────────────
 
-class SRF_FREE_Object_Property(bpy.types.PropertyGroup):
+class SRF_Object_Property(bpy.types.PropertyGroup):
     """Name of the modifier node tree owned by this object."""
 
     nodegroup: bpy.props.StringProperty(name="Controller Node Group")
@@ -55,7 +55,7 @@ class SRF_FREE_Object_Property(bpy.types.PropertyGroup):
 #  Scene properties
 # ─────────────────────────────────────────────────────────────────────────────
 
-class SRF_FREE_Scene_Property(bpy.types.PropertyGroup):
+class SRF_Scene_Property(bpy.types.PropertyGroup):
     """Weight defaults and the armature used by newly created controllers."""
 
     weight_mode: bpy.props.EnumProperty(

@@ -15,9 +15,8 @@ Requires Blender 5.1 or newer. Licensed under GPL-3.0-or-later; see `LICENSE`.
    the top right and choose **Install from Disk...**, then select the ZIP.
    The extension is enabled after installation.
 
-The editions save separate controller records, so a file's controllers are only
-listed by the edition that created them. Setups are not converted between
-editions.
+Switching a Blender file between Surface Control and Surface Control Pro is not
+supported.
 
 ## Usage
 
@@ -51,7 +50,7 @@ a warning; click it, or use the menu, to repair that data.
 Each mesh has one Geometry Nodes modifier named `SRF_Controllers`, using its
 own node group named `SRF_Controllers_<object name>`. Controllers are chained in
 list order between Group Input and Group Output. Each controller frame holds an
-`SRF_Free_Control` node and a FLOAT Named Attribute node that reads the
+`SRF_Control` node and a FLOAT Named Attribute node that reads the
 controller's vertex group.
 
 A new modifier is placed before the first modifier that changes mesh indices,

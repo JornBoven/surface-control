@@ -32,7 +32,7 @@ NAVIGATION_EVENTS = {
 #  Modal operator
 # ─────────────────────────────────────────────────────────────────────────────
 
-class SRF_FREE_OT_modal(bpy.types.Operator):
+class SRF_OT_modal(bpy.types.Operator):
     """Receive viewport events until placement is confirmed or cancelled.
 
     Placement holds the controller values being edited.
@@ -40,7 +40,7 @@ class SRF_FREE_OT_modal(bpy.types.Operator):
     Only advance_or_finish() calls save_controller(), after the requested stages
     are complete.
     """
-    bl_idname = 'srf_free.modal'
+    bl_idname = 'srf.modal'
     bl_label = 'Place Surface Controller'
     bl_options = {'REGISTER', 'UNDO', 'INTERNAL'}
 

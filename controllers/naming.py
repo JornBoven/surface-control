@@ -77,7 +77,7 @@ def rename_item(item, context):
         if modifier is not None and (modifier.type != 'NODES' or modifier.node_group is None):
             modifier = None
         node = modifier.node_group.nodes.get(item.geonode) if modifier and item.geonode else None
-        others = [other for other in obj.SRF_Free_items if other != item]
+        others = [other for other in obj.SRF_items if other != item]
         if node:
             others += [other for other in node.id_data.nodes if other != node]
         new_name = unique_item_name(requested, others)
@@ -125,7 +125,7 @@ def rename_item(item, context):
                 resource.name = desired
                 desired = resource.name
             # Missing data stays missing; later repairs use the new name.
-            for other in obj.SRF_Free_items:
+            for other in obj.SRF_items:
                 if other.vertexgroup == old:
                     other.vertexgroup = desired
             renamed_attributes[old] = desired
@@ -146,7 +146,7 @@ def rename_item(item, context):
                     _rename_bone_driver_targets(rig, old, desired)
                 # Bone names are shared by all objects using this armature data.
                 for owner in bpy.data.objects:
-                    for other in getattr(owner, 'SRF_Free_items', ()):
+                    for other in getattr(owner, 'SRF_items', ()):
                         if getattr(other, property_name) != old:
                             continue
                         other_rig = control_rig(owner, other)

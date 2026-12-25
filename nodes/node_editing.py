@@ -22,7 +22,7 @@ def private_tree(obj, modifier, *, force_copy=False):
         tree = tree.copy()
         tree.use_fake_user = False
         modifier.node_group = tree
-    obj.SRF_Free_Properties.nodegroup = tree.name
+    obj.SRF_Properties.nodegroup = tree.name
     # Copying a node tree still shares its animation Action. Isolate that too,
     # retaining the slot that connects this owner to the Action's channels.
     animation = tree.animation_data
@@ -49,14 +49,14 @@ def private_tree_edit(obj, modifier_name, *, staged=False):
     old_actions = set(bpy.data.actions)
     original_action = original.animation_data.action if original.animation_data else None
     original_slot = original.animation_data.action_slot if original.animation_data else None
-    old_name = obj.SRF_Free_Properties.nodegroup
+    old_name = obj.SRF_Properties.nodegroup
     try:
         tree = private_tree(obj, modifier, force_copy=staged)
         yield tree
     except Exception:
         copied_tree = modifier.node_group
         modifier.node_group = original
-        obj.SRF_Free_Properties.nodegroup = old_name
+        obj.SRF_Properties.nodegroup = old_name
         if copied_tree != original:
             bpy.data.node_groups.remove(copied_tree)
         elif original.animation_data:
@@ -82,7 +82,7 @@ def private_tree_edit(obj, modifier_name, *, staged=False):
                 action.name = action_name
             elif original_action is not None and original_action.users == 0:
                 bpy.data.actions.remove(original_action)
-            obj.SRF_Free_Properties.nodegroup = tree.name
+            obj.SRF_Properties.nodegroup = tree.name
 
 
 @contextmanager

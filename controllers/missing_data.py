@@ -89,10 +89,10 @@ def repair(context, obj, item, issue):
 
 def find_missing(obj, *, update=True):
     """Return every item's missing data and cache its first warning for the UI."""
-    if obj is None or obj.type != 'MESH' or not hasattr(obj, 'SRF_Free_items'):
+    if obj is None or obj.type != 'MESH' or not hasattr(obj, 'SRF_items'):
         return {}
     result = {}
-    for index, item in enumerate(obj.SRF_Free_items):
+    for index, item in enumerate(obj.SRF_items):
         issues = item_issues(obj, item)
         result[index] = issues
         first = issues[0] if issues else ''

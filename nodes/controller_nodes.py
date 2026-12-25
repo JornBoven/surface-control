@@ -88,7 +88,7 @@ def connect_controller_nodes(obj):
     """
     tree = obj.modifiers[CONTROLLERS_NAME].node_group
     nodes = []
-    for record in obj.SRF_Free_items:
+    for record in obj.SRF_items:
         if not record.geonode:
             continue
         node = tree.nodes.get(record.geonode)
@@ -136,7 +136,7 @@ def controller_node_setup(obj, item):
         if tree and tree.animation_data:
             animation = tree.animation_data
             old_animation[tree] = (animation.action, animation.action_slot)
-    settings = obj.SRF_Free_Properties
+    settings = obj.SRF_Properties
     old_tree_name = settings.nodegroup
     old_reference = item.name, item.geonode, item.get('_srf_previous_name')
     tree = None
@@ -163,7 +163,7 @@ def controller_node_setup(obj, item):
             yield node
             return
 
-        other_items = [other for other in obj.SRF_Free_items if other != item]
+        other_items = [other for other in obj.SRF_items if other != item]
         name = unique_item_name(item.name, other_items + list(tree.nodes))
         frame = tree.nodes.new('NodeFrame')
         node = tree.nodes.new('GeometryNodeGroup')
@@ -266,13 +266,13 @@ def remove_controller_nodes(obj, item):
     tree = obj.modifiers[modifier_name].node_group
     node = tree.nodes.get(item.geonode) if item.geonode else None
     if node is not None and not any(other != item and other.geonode == item.geonode
-                                    for other in obj.SRF_Free_items):
+                                    for other in obj.SRF_items):
         if node.bl_idname != 'GeometryNodeGroup':
             raise ValueError('The controller node name is used by another node; rename it before removing this item')
         frame = node.parent
         nodes_to_remove = {node}
         other_nodes = set()
-        for other in obj.SRF_Free_items:
+        for other in obj.SRF_items:
             if other != item and other.geonode:
                 other_nodes.add(tree.nodes.get(other.geonode))
         if frame and frame.type == 'FRAME':
@@ -329,7 +329,7 @@ def repair_controller_modifier(obj):
     from .node_editing import edit_tree
     modifier = ensure_modifier(obj)
     tree = modifier.node_group
-    nodes = [(tree.nodes.get(item.geonode), item) for item in obj.SRF_Free_items if item.geonode]
+    nodes = [(tree.nodes.get(item.geonode), item) for item in obj.SRF_items if item.geonode]
     if all(valid_controller_node(node, item) for node, item in nodes if node is not None):
         with edit_tree(obj, CONTROLLERS_NAME):
             connect_controller_nodes(obj)
@@ -371,7 +371,7 @@ def set_simulation_settings(obj, controller_type, *, damp, stiffness, maximum, m
         raise ValueError('Damp and Stiffness must be between 0 and 1')
     if not max_from_radius and (not math.isfinite(maximum) or maximum < 0):
         raise ValueError('Max must be a finite, non-negative distance')
-    items = [item for item in obj.SRF_Free_items if item.type == controller_type]
+    items = [item for item in obj.SRF_items if item.type == controller_type]
     if not items:
         raise ValueError('No matching controllers on this object')
     group_name, modifier_name = CONTROLLER_NODE_GROUPS[controller_type]

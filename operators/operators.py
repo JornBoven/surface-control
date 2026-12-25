@@ -20,9 +20,9 @@ def editable_item(context):
             and active_item(obj) is not None)
 
 
-class SRF_FREE_OT_remove_controller(bpy.types.Operator):
+class SRF_OT_remove_controller(bpy.types.Operator):
     """Remove the active UI-list controller and its unshared resources"""
-    bl_idname = 'srf_free.remove_controller'
+    bl_idname = 'srf.remove_controller'
     bl_label = 'Remove Controller'
     bl_options = {'REGISTER', 'UNDO'}
 
@@ -41,9 +41,9 @@ class SRF_FREE_OT_remove_controller(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class SRF_FREE_OT_repair_missing(bpy.types.Operator):
+class SRF_OT_repair_missing(bpy.types.Operator):
     """Restore a missing resource without resetting the controller's other data"""
-    bl_idname = 'srf_free.repair_missing'
+    bl_idname = 'srf.repair_missing'
     bl_label = 'Repair Missing Data'
     bl_options = {'REGISTER', 'UNDO'}
 
@@ -60,11 +60,11 @@ class SRF_FREE_OT_repair_missing(bpy.types.Operator):
         obj = context.active_object
         # A warning button remembers its row and object. Reject stale buttons
         # instead of repairing a different item after the selection changes.
-        index = obj.SRF_Free_active_index if self.index < 0 else self.index
-        if (self.object_name and obj.name != self.object_name) or not 0 <= index < len(obj.SRF_Free_items):
+        index = obj.SRF_active_index if self.index < 0 else self.index
+        if (self.object_name and obj.name != self.object_name) or not 0 <= index < len(obj.SRF_items):
             self.report({'ERROR'}, 'The controller list changed; click its warning again')
             return {'CANCELLED'}
-        item = obj.SRF_Free_items[index]
+        item = obj.SRF_items[index]
         issues = missing_data.item_issues(obj, item)
         issue = self.issue
         if not issue and issues:
@@ -84,15 +84,15 @@ class SRF_FREE_OT_repair_missing(bpy.types.Operator):
 #  Controller menu
 # ─────────────────────────────────────────────────────────────────────────────
 
-class SRF_FREE_OT_controller_actions(bpy.types.Operator):
+class SRF_OT_controller_actions(bpy.types.Operator):
     """Show placement, simulation and shared controller settings"""
-    bl_idname = 'srf_free.controller_actions'
+    bl_idname = 'srf.controller_actions'
     bl_label = 'Controller Actions'
     bl_options = {'INTERNAL'}
 
     def execute(self, context):
         missing_data.find_missing(context.active_object)
-        bpy.ops.wm.call_menu(name='SRF_FREE_MT_controller_actions')
+        bpy.ops.wm.call_menu(name='SRF_MT_controller_actions')
         return {'FINISHED'}
 
 
@@ -100,9 +100,9 @@ class SRF_FREE_OT_controller_actions(bpy.types.Operator):
 #  Simulation settings
 # ─────────────────────────────────────────────────────────────────────────────
 
-class SRF_FREE_OT_set_simulation_settings(bpy.types.Operator):
+class SRF_OT_set_simulation_settings(bpy.types.Operator):
     """Enable and set simulation for all controllers of the selected type on this object"""
-    bl_idname = 'srf_free.set_simulation_settings'
+    bl_idname = 'srf.set_simulation_settings'
     bl_label = 'Set Simulation Settings'
     bl_options = {'REGISTER', 'UNDO'}
 
