@@ -9,7 +9,7 @@ Requires Blender 5.1 or newer. Licensed under GPL-3.0-or-later; see `LICENSE`.
 
 1. Disable Surface Control Pro if it is enabled. Only one edition can be
    enabled at a time; enabling the second reports which one to disable.
-2. Download `surface_control-0.1.0.zip` from
+2. Download `surface_control-0.1.1.zip` from
    https://github.com/JornBoven/surface-control/releases without extracting it.
 3. In Blender, open **Edit > Preferences > Get Extensions**, open the menu at
    the top right and choose **Install from Disk...**, then select the ZIP.
@@ -72,7 +72,7 @@ folder outside it:
 
 ```text
 blender --command extension build --output-dir ../dist
-blender --command extension validate ../dist/surface_control-0.1.0.zip
+blender --command extension validate ../dist/surface_control-0.1.1.zip
 ```
 
 The manifest lists every packaged file.
