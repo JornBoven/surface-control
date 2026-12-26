@@ -33,7 +33,7 @@ body:
     attributes:
       label: Surface Control version
       description: Shown in Edit > Preferences > Add-ons.
-      placeholder: "0.1.1"
+      placeholder: "0.1.2"
     validations:
       required: true
   - type: input
